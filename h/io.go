@@ -64,7 +64,6 @@ func GetLinesAsOneRuneSlice() []rune {
 	for _, l := range lines {
 		arr = append(arr, []rune(l)...)
 	}
-	strings.Ru
 	return arr
 }
 
