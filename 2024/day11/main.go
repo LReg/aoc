@@ -8,12 +8,7 @@ import (
 	"strconv"
 )
 
-func main() {
-	fmt.Println("Start")
-	part1()
-	//part2()
-	part2diffrent()
-}
+func main() { h.Run(part1, part2diffrent) }
 
 func part1() {
 	lines := h.GetLinesAsSlice()

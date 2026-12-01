@@ -6,11 +6,7 @@ import (
 	"strconv"
 )
 
-func main() {
-	fmt.Println("Start")
-	part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
 func part1() {
 	sum := 0

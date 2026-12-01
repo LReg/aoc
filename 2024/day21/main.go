@@ -7,11 +7,7 @@ import (
 	"strings"
 )
 
-func main() {
-	fmt.Println("Start")
-	part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
 func getDirOfWalk(from h.Point, to h.Point) int {
 	for _, dir := range h.GetBasicDirs() {

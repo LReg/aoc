@@ -8,10 +8,7 @@ import (
 	"unicode"
 )
 
-func main() {
-	fmt.Println("Start")
-	part1and2()
-}
+func main() { h.Run(part1and2, nil) }
 
 type O struct {
 	dep              []string

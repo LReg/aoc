@@ -2,28 +2,40 @@ package main
 
 import (
 	"AOC/h"
-	"fmt"
-	"sort"
+	"slices"
 )
 
-func main() {
-	lines := h.GetLinesAsSlice()
-	left := make([]int, 0)
-	right := make([]int, 0)
-	for _, l := range lines {
+func main() { h.Run(part1, part2) }
+
+func parse() (left, right []int) {
+	for _, l := range h.GetLinesAsSlice() {
 		nums := h.ExtrapolateNumbersFromString(l, " ")
 		left = append(left, nums[0])
 		right = append(right, nums[1])
 	}
-	sort.IntSlice(left).Sort()
-	sort.IntSlice(right).Sort()
+	return left, right
+}
+
+func part1() any {
+	left, right := parse()
+	slices.Sort(left)
+	slices.Sort(right)
 	sum := 0
-	for i := 0; i < len(left); i++ {
-		diff := left[i] - right[i]
-		if diff < 0 {
-			diff = -diff
-		}
-		sum += diff
+	for i := range left {
+		sum += h.Abs(left[i] - right[i])
 	}
-	fmt.Print(sum)
+	return sum
+}
+
+func part2() any {
+	left, right := parse()
+	count := make(map[int]int)
+	for _, r := range right {
+		count[r]++
+	}
+	sum := 0
+	for _, l := range left {
+		sum += l * count[l]
+	}
+	return sum
 }

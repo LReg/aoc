@@ -11,14 +11,7 @@ const (
 	BCOST = 1
 )
 
-func main() {
-	fmt.Println("Start")
-	//part1()
-	part1dif()
-	//part2()
-	//part2diff()
-	part2difdif()
-}
+func main() { h.Run(part1dif, part2difdif) }
 
 func goalOrTooFar(pos h.Point, loc h.Point) int {
 	if pos == loc {

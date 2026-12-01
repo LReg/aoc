@@ -1,0 +1,39 @@
+[
+  {
+    "label": "AoC: run day",
+    "command": "go run .",
+    "cwd": "$ZED_DIRNAME",
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "tags": ["go-main"]
+  },
+  {
+    "label": "AoC: run sample",
+    "command": "go run . -s",
+    "cwd": "$ZED_DIRNAME",
+    "reveal": "always",
+    "tags": ["go-main"]
+  },
+  {
+    "label": "AoC: run part 1",
+    "command": "go run . -p 1",
+    "cwd": "$ZED_DIRNAME",
+    "reveal": "always",
+    "tags": ["go-main"]
+  },
+  {
+    "label": "AoC: run part 2",
+    "command": "go run . -p 2",
+    "cwd": "$ZED_DIRNAME",
+    "reveal": "always",
+    "tags": ["go-main"]
+  },
+  {
+    "label": "AoC: new day",
+    "command": "go run ./cmd/newday",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always",
+    "hide": "never",
+    "use_new_terminal": true
+  }
+]

@@ -6,12 +6,7 @@ import (
 	"math"
 )
 
-func main() {
-	fmt.Println("Start")
-	part1faster()
-	//part1()
-	part2()
-}
+func main() { h.Run(part1faster, part2) }
 
 func part1faster() {
 	sum := 0

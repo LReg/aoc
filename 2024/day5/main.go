@@ -13,11 +13,7 @@ type Rule struct {
 	b int
 }
 
-func main() {
-	fmt.Println("Start")
-	//part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
 func findRule(rules []Rule, f int) []Rule {
 	res := make([]Rule, 0)

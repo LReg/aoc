@@ -6,11 +6,7 @@ import (
 	"slices"
 )
 
-func main() {
-	fmt.Println("Start")
-	part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
 func tc(c byte) int {
 	switch c {

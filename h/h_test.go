@@ -1,25 +1,13 @@
-package main
+package h_test
 
 import (
 	"AOC/h"
 	"fmt"
 	"slices"
+	"testing"
 )
 
-func main() {
-	extrapolateNumbers()
-	compareRunes()
-	compareRunesComplex()
-	streams()
-	stack()
-	TestDijkstra()
-	TestDijkstra2()
-	TestFloydWarshall()
-	TestTSPBackToStart()
-	println("Tests run successful")
-}
-
-func stack() {
+func TestStack(t *testing.T) {
 	stack := make([]int, 0)
 	h.Push(&stack, 1)
 	h.Push(&stack, 2)
@@ -28,7 +16,7 @@ func stack() {
 	stack = stack[:len(stack)-1]
 }
 
-func streams() {
+func TestStreams(t *testing.T) {
 	strs := []string{"123", " 456", "789"}
 	n, _ := h.StrSlToIntSlSoftFail(strs)
 	if n[0] != 123 || n[1] != 456 || n[2] != 789 {
@@ -48,7 +36,7 @@ func streams() {
 	}
 }
 
-func compareRunesComplex() {
+func TestCompareRunesComplex(t *testing.T) {
 	t1 := []rune("12312312313HERE")
 	found := false
 	for i, _ := range t1 {
@@ -86,7 +74,7 @@ func compareRunesComplex() {
 	}
 }
 
-func compareRunes() {
+func TestCompareRunes(t *testing.T) {
 	t1 := []rune("123")
 	res := h.SafeCompRuneSl(t1, 0, "123")
 	if !res {
@@ -106,7 +94,7 @@ func compareRunes() {
 	}
 }
 
-func extrapolateNumbers() {
+func TestExtrapolateNumbers(t *testing.T) {
 	t1 := "12 35 65"
 	res := h.ExtrapolateNumbersFromString(t1, " ")
 	if res[0] != 12 || res[1] != 35 || res[2] != 65 {
@@ -139,7 +127,7 @@ func extrapolateNumbers() {
 	}
 }
 
-func TestDijkstra() {
+func TestDijkstra(t *testing.T) {
 	lines := make([]string, 0)
 	lines = append(lines, "111")
 	lines = append(lines, "991")
@@ -165,7 +153,7 @@ func TestDijkstra() {
 	}
 }
 
-func TestDijkstra2() {
+func TestDijkstra2(t *testing.T) {
 	lines := make([]string, 0)
 	lines = append(lines, "121")
 	lines = append(lines, "191")
@@ -191,7 +179,7 @@ func TestDijkstra2() {
 	}
 }
 
-func TestFloydWarshall() {
+func TestFloydWarshall(t *testing.T) {
 	lines := make([]string, 0)
 	lines = append(lines, "121")
 	lines = append(lines, "191")
@@ -213,7 +201,7 @@ func TestFloydWarshall() {
 	}
 }
 
-func TestTSPBackToStart() {
+func TestTSPBackToStart(t *testing.T) {
 	n := h.NeighbourMap[int]{
 		0: []h.Edge[int]{{Weight: 1, To: 1}},
 		1: []h.Edge[int]{{Weight: 1, To: 2}, {Weight: 100, To: 4}},
@@ -223,4 +211,15 @@ func TestTSPBackToStart() {
 	}
 	path, l := h.TSPReturnToStart(n)
 	fmt.Println(path, l)
+}
+
+func TestPriorityQueue(t *testing.T) {
+	pq := h.NewPC[string]()
+	pq.Push("23", 2)
+	pq.Push("345", 5)
+	pq.Push("-101", 1)
+	fmt.Println(pq.First())
+	fmt.Println(pq.Pop())
+	fmt.Println(pq.Pop())
+	fmt.Println(pq.Pop())
 }

@@ -7,13 +7,7 @@ import (
 	"strconv"
 )
 
-func main() {
-	fmt.Println("Start")
-	//part1()
-	//part2()
-	//part2thathopefullyworks()
-	part2diffrentCalc()
-}
+func main() { h.Run(part1, part2diffrentCalc) }
 
 func hasPlotLeft(grid h.Grid) (bool, byte, h.Point) {
 	hasLeft := false

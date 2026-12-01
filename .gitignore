@@ -24,3 +24,6 @@ go.work.sum
 # env file
 .env
 input.txt
+
+# AoC: Inputs und Beispiele nicht veröffentlichen
+sample.txt

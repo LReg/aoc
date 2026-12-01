@@ -7,11 +7,7 @@ import (
 	"strings"
 )
 
-func main() {
-	fmt.Println("Start")
-	part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
 var v = []byte("aeiou")
 var no = []string{"ab", "cd", "pq", "xy"}

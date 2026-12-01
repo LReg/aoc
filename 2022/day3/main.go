@@ -6,10 +6,7 @@ import (
 	"unicode"
 )
 
-func main() {
-	part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
 func part1() {
 	fmt.Println("Start")

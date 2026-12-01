@@ -1,17 +1,14 @@
 package main
 
 import (
+	"AOC/h"
 	"crypto/md5"
 	"encoding/hex"
 	"fmt"
 	"strconv"
 )
 
-func main() {
-	fmt.Println("Start")
-	part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
 func part1() {
 	sc := "bgvyzdsv"

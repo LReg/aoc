@@ -8,11 +8,7 @@ import (
 	"strings"
 )
 
-func main() {
-	//part1()
-	//part2()
-	alt()
-}
+func main() { h.Run(alt, part2) }
 
 func alt() {
 	line := h.GetLinesAsOneString()

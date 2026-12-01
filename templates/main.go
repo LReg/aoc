@@ -1,23 +1,18 @@
 package main
 
-import (
-	"AOC/h"
-	"fmt"
-)
+import "AOC/h"
 
-func main() {
-	fmt.Println("Start")
-	part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
-func part1() {
-	sum := 0
+func part1() any {
 	lines := h.GetLinesAsSlice()
-
-	fmt.Println(sum)
+	sum := 0
+	for _, l := range lines {
+		_ = l
+	}
+	return sum
 }
 
-func part2() {
-
+func part2() any {
+	return 0
 }

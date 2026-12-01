@@ -5,11 +5,7 @@ import (
 	"fmt"
 )
 
-func main() {
-	fmt.Println("Start")
-	part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
 func translateDir(d string) int {
 	switch d {
@@ -92,6 +88,7 @@ func part2() {
 	startPos := h.Point{0, 0}
 	currentPos := h.Point{0, 0}
 	waypoint := h.Point{10, 1}
+	_ = waypoint // TODO: Teil 2 unfertig, waypoint noch nicht benutzt
 	direction := h.EAST
 	for _, l := range lines {
 		amount := h.ExtrapolateNumbersFromStringIgnoreNonDig(l)[0]

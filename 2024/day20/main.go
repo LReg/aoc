@@ -8,11 +8,7 @@ import (
 	"slices"
 )
 
-func main() {
-	fmt.Println("Start")
-	//part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
 func Dijkstra[T cmp.Ordered | h.Point](neighbourMap map[T][]h.Edge[T], start T, end T) ([]T, int, map[T]int) {
 	distances := make(map[T]int)

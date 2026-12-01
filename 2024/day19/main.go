@@ -7,11 +7,7 @@ import (
 	"strings"
 )
 
-func main() {
-	fmt.Println("Start")
-	part1()
-	part2()
-}
+func main() { h.Run(part1, part2) }
 
 func recSearch(combination string, patterns []string, currentPatterns []string) bool {
 	joined := strings.Join(currentPatterns, "")
