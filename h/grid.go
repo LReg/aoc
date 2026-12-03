@@ -8,6 +8,14 @@ import (
 
 type Grid [][]byte
 
+func (grid Grid) Height() int {
+	return len(grid)
+}
+
+func (grid Grid) Width() int {
+	return len(grid[0])
+}
+
 // GridCompareByteArr this is good for easy comparing of byte array in a grid
 func (grid Grid) GridCompareByteArr(p Point, dir int, val []byte) bool {
 	same := false
@@ -121,6 +129,13 @@ func (grid Grid) ForEachPoint(f func(p Point)) {
 }
 
 func (grid Grid) At(p Point) byte {
+	return grid[p.X][p.Y]
+}
+
+func (grid Grid) AtSafeElse(p Point, e byte) byte {
+	if !IsPointInGrid(grid, p) {
+		return e
+	}
 	return grid[p.X][p.Y]
 }
 
